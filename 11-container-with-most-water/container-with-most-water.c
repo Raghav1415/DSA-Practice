@@ -1,22 +1,24 @@
 int maxArea(int* height, int heightSize) {
     int left = 0;
-    int right = heightSize - 1;
-    int maximum = 0;
+    int right = heightSize-1;
+    int area =0;
+    while(left<right){
+        int h;
+        int width = right - left;
 
-    while (left < right) {
-        int h = height[left] < height[right] ? height[left] : height[right];
-        int area = h * (right - left);
-
-        if (area > maximum) {
-            maximum = area;
-        }
-
-        if (height[left] < height[right]) {
+        if (height[left]<height[right]){
+            h = height[left];
             left++;
-        } else {
+        }
+        else{
+            h = height[right];
             right--;
         }
-    }
 
-    return maximum;
+        int currentArea = h*width;
+        if(currentArea>area){
+            area = currentArea;
+        }
+    }
+    return area;
 }
