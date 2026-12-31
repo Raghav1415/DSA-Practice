@@ -1,12 +1,11 @@
 int largestAltitude(int* gain, int gainSize) {
-    int max = 0;
-    for(int i=1; i<gainSize; i++){
-        gain[i] += gain[i-1];
-    }
+    int current = 0;
+    int global =0;
     for(int i=0; i<gainSize; i++){
-        if(gain[i]>max){
-            max = gain[i];
+        current += gain[i];
+        if (current > global){
+            global = current;
         }
     }
-    return max;
+    return global;
 }
